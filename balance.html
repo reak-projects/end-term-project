@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balance Dashboard</title>
+    <link rel="stylesheet" href="balance.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard">
+        <div class="upper">
+            <div class="personal-finance">
+                <div class="logo"></div>
+                <div class="heading">
+                    <span class="material-icons logo-height">track_changes</span>
+                    <p class="border-add">PERSONAL<br> BALANCE</p>
+                </div>
+            </div>
+            <div class="months">
+                <span class="month-container">JANUARY</span>
+                <span class="month-container">FEBRUARY</span>
+                <span class="month-container">MARCH</span>
+                <span class="month-container">APRIL</span>
+                <span class="month-container">MAY</span>
+                <span class="month-container">JUNE</span>
+                <span class="month-container">JULY</span>
+                <span class="month-container">AUGUST</span>
+                <span class="month-container">SEPTEMBER</span>
+                <span class="month-container">OCTOBER</span>
+                <span class="month-container">NOVEMBER</span>
+                <span class="month-container december">DECEMBER</span>
+            </div>
+        </div>
+        <div class="lower">
+            <div class="panel">
+                <div class="dash-btn">
+                    <button class="dashboard-btn common-panel" data-link="overview.html">
+                        <span class="material-icons">home</span>
+                        <p>Overview</p>
+                    </button>
+
+                    <button class="budgeting common-panel" data-link="income.html">
+                        <span class="material-icons">trending_up</span>
+                        <p>Income</p>
+                    </button>
+
+                    <button class="high-spending common-panel" data-link="expense.html">
+                        <span class="material-icons">trending_down</span>
+                        <p>Expenses</p>
+                    </button>
+
+                    <button class="renewal-alert common-panel" data-link="balance.html">
+                        <span class="material-icons">account_balance</span>
+                        <p>Balance</p>
+                    </button>
+
+                    <button class="investment-track common-panel" data-link="budget.html">
+                        <span class="material-icons">account_balance_wallet</span>
+                        <p>Budget</p>
+                    </button>
+
+                    <button class="account-balance common-panel" data-link="investment.html">
+                        <span class="material-icons">show_chart</span>
+                        <p>Investment</p>
+                    </button>
+
+                    <button class="advice common-panel" data-link="insights.html">
+                        <span class="material-icons">lightbulb</span>
+                        <p>Insights</p>
+                    </button>
+                </div>
+            </div>
+            <div class="main-container">
+                <div class="ticket-scroll">
+                    <div class="ticket balance-ticket" data-category="bank">
+                        <img src="https://pngimg.com/uploads/bank/bank_PNG5.png" height="100px" width="100px"
+                            class="ticket-img">
+                        <h3>Bank Account</h3>
+                        <input type="number" placeholder="Enter balance($)" />
+                        <canvas class="mini-chart"></canvas>
+                    </div>
+
+                    <div class="ticket balance-ticket" data-category="cash">
+                        <img src="https://static.vecteezy.com/system/resources/previews/009/303/600/original/pack-of-dollars-money-clipart-design-illustration-free-png.png"
+                            height="100px" width="100px" class="ticket-img">
+                        <h3>Cash</h3>
+                        <input type="number" placeholder="Enter balance($)" />
+                        <canvas class="mini-chart"></canvas>
+                    </div>
+
+                    <div class="ticket balance-ticket" data-category="wallet">
+                        <img src="https://iconnect.indushealthplus.com/IHP/images/upi.png" class="ticket-img"
+                            height="200px" width="200px">
+                        <h3>Wallet / UPI</h3>
+                        <input type="number" placeholder="Enter balance($)" />
+                        <canvas class="mini-chart"></canvas>
+                    </div>
+
+                    <div class="ticket balance-ticket credit-card" data-category="credit">
+                        <img src="https://pngimg.com/uploads/credit_card/credit_card_PNG37.png" height="100px"
+                            width="100px" class="ticket-img credit-card">
+                        <h3>Credit Card</h3>
+                        <input type="number" placeholder="Enter Balance($)"></input>
+                        <canvas class="mini-chart"></canvas>
+                    </div>
+                </div>
+                <div class="balance-summary">
+
+                    <div class="balance-left">
+                        <h2>Total Net Balance</h2>
+                        <div id="totalBalance" class="balance-amount">₹0</div>
+                        <div id="insightBox" style="margin-top:10px;color:#ffd966;font-size:14px;"></div>
+
+                        <div class="health-indicator">
+                            <span class="dot"></span>
+                            <span id="healthText">Financial health looks stable</span>
+                        </div>
+                    </div>
+
+                    <div class="balance-middle">
+                        <h3>Balance Distribution</h3>
+
+                        <div class="dist-row">
+                            <span>Bank</span>
+                            <div class="bar">
+                                <div class="fill bank"></div>
+                            </div>
+                        </div>
+
+                        <div class="dist-row">
+                            <span>Cash</span>
+                            <div class="bar">
+                                <div class="fill cash"></div>
+                            </div>
+                        </div>
+
+                        <div class="dist-row">
+                            <span>Wallet</span>
+                            <div class="bar">
+                                <div class="fill wallet"></div>
+                            </div>
+                        </div>
+
+                        <div class="dist-row">
+                            <span>Credit</span>
+                            <div class="bar">
+                                <div class="fill credit"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="balance.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Dashboard</title>
+    <link rel="stylesheet" href="expense.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+</head>
+
+<body>
+    <div class="dashboard">
+        <div class="upper">
+            <div class="personal-finance">
+                <div class="logo"></div>
+                <div class="heading">
+                    <span class="material-icons logo-height">track_changes</span>
+                    <p class="border-add">PERSONAL<br> EXPENSES</p>
+                </div>
+            </div>
+            <div class="months">
+                <span class="month-container">JANUARY</span>
+                <span class="month-container">FEBRUARY</span>
+                <span class="month-container">MARCH</span>
+                <span class="month-container">APRIL</span>
+                <span class="month-container">MAY</span>
+                <span class="month-container">JUNE</span>
+                <span class="month-container">JULY</span>
+                <span class="month-container">AUGUST</span>
+                <span class="month-container">SEPTEMBER</span>
+                <span class="month-container">OCTOBER</span>
+                <span class="month-container">NOVEMBER</span>
+                <span class="month-container december">DECEMBER</span>
+            </div>
+        </div>
+        <div class="lower">
+            <div class="panel">
+                <div class="dash-btn">
+                    <button class="dashboard-btn common-panel" data-link="overview.html">
+                        <span class="material-icons">home</span>
+                        <p>Overview</p>
+                    </button>
+
+                    <button class="budgeting common-panel" data-link="income.html">
+                        <span class="material-icons">trending_up</span>
+                        <p>Income</p>
+                    </button>
+
+                    <button class="high-spending common-panel" data-link="expense.html">
+                        <span class="material-icons">trending_down</span>
+                        <p>Expenses</p>
+                    </button>
+
+                    <button class="renewal-alert common-panel" data-link="balance.html">
+                        <span class="material-icons">account_balance</span>
+                        <p>Balance</p>
+                    </button>
+
+                    <button class="investment-track common-panel" data-link="budget.html">
+                        <span class="material-icons">account_balance_wallet</span>
+                        <p>Budget</p>
+                    </button>
+
+                    <button class="account-balance common-panel" data-link="investment.html">
+                        <span class="material-icons">show_chart</span>
+                        <p>Investment</p>
+                    </button>
+
+                    <button class="advice common-panel" data-link="insights.html">
+                        <span class="material-icons">lightbulb</span>
+                        <p>Insights</p>
+                    </button>
+                </div>
+            </div>
+            <div class="main-container">
+                <div class="left-side">
+                    <div class="overview">
+                        <div class="each-category-bar ticket">
+                            <canvas id="expenseBar"></canvas>
+                        </div>
+                        <div class="recent-transaction ticket">
+                            <div class="recent-header">
+                                <h3>Recent Transactions</h3>
+                                <span class="material-icons">history</span>
+                            </div>
+                            <ul id="recentList" class="recent-list"></ul>
+                        </div>
+                    </div>
+                    <div class="expense-template ticket">
+
+
+                        <div class="expense-header">
+                            <h3>Expense Templates</h3>
+                            <span class="view-all">View All →</span>
+                        </div>
+
+                        <!-- Scrollable Container -->
+                        <div class="expense-category">
+                            <div class="expense-card" data-category="basic-living">
+                                <div class="icon">🏠</div>
+                                <h4>0 $</h4>
+                                <p>Basic-living</p>
+                            </div>
+
+                            <div class="expense-card" data-category="transport">
+                                <div class="icon">🚌</div>
+                                <h4>0 $</h4>
+                                <p>Transport</p>
+                            </div>
+
+                            <div class="expense-card" data-category="food">
+                                <div class="icon">🍔</div>
+                                <h4>0 $</h4>
+                                <p>Food</p>
+                            </div>
+
+                            <div class="expense-card" data-category="education">
+                                <div class="icon">🎓</div>
+                                <h4>0 $</h4>
+                                <p>Education</p>
+                            </div>
+
+                            <div class="expense-card" data-category="entertainment">
+                                <div class="icon">🎬</div>
+                                <h4>0 $</h4>
+                                <p>Entertainment</p>
+                            </div>
+
+                            <div class="expense-card" data-category="health">
+                                <div class="icon">🏥</div>
+                                <h4>0 $</h4>
+                                <p>Health</p>
+                            </div>
+
+                            <div class="expense-card" data-category="investment">
+                                <div class="icon">📈</div>
+                                <h4>0 $</h4>
+                                <p>Investment</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="expense-overlay">
+                        <div class="expense-popup">
+                            <span class="close-btn">&times;</span>
+                            <div class="detailing-under-expense">
+                                <div class="common-main basic-living ticket-boss" data-category="basic-living">
+                                    <h1>Foundational Living Expenses 🏠</h1>
+                                    <div class="rent ticket common">Rent 🏠
+                                        <input type="number" data-name="Rent" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="Electricity-bill ticket common ">Electricity Bill 💡
+                                        <input type="number" data-name="Electricity Bill" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="Water-Bill ticket common">Water Bill 🚿
+                                        <input type="number" data-name="Water Bill" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="Internet ticket common">Internet / Mobile Recharge 📱
+                                        <input type="number" data-name="Internet" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="Groceries ticket common">Groceries 🛒
+                                        <input type="number" data-name="Groceries" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="category-total ticket">
+                                        Total: $<span class="total-value">0</span>
+                                    </div>
+                                </div>
+                                <div class="common-main transport ticket-boss" data-category="transport">
+                                    <h1>Commute Costs 🚌</h1>
+                                    <div class="fuel ticket common">Fuel ⛽
+                                        <input type="number" data-name="Fuel" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="cab ticket common">Cab / Auto 🚕
+                                        <input type="number" data-name="Bus" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="Bus ticket common">Bus / Metro Pass 🚇
+                                        <input type="number" data-name="Metro Pass" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="vehicle ticket common">vehicle 🚗
+                                        <input type="number" data-name="Vehicle Maintenance" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="category-total ticket">
+                                        Total: $<span class="total-value">0</span>
+                                    </div>
+                                </div>
+                                <div class="common-main ticket-boss" data-category="food">
+                                    <h1>Daily Nourishment 🍽️</h1>
+                                    <div class="Dining-Out ticket common">Dining-Out 🍔
+                                        <input type="number" data-name="Dine Out" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="Tea ticket common">Tea / Coffee / snacks ☕
+                                        <input type="number" data-name="Snacks" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="category-total ticket">
+                                        Total: $<span class="total-value">0</span>
+                                    </div>
+                                </div>
+                                <div class="common-main education ticket-boss" data-category="education">
+                                    <h1>Knowledge Investment 🎓</h1>
+                                    <div class="books ticket common">Books 📚
+                                        <input type="number" data-name="Books" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="tution ticket common">Tution / Coaching 🎓
+                                        <input type="number" data-name="Tuition" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="stationary ticket common">stationary ✏️
+                                        <input type="number" data-name="Stationery" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="category-total ticket">
+                                        Total: $<span class="total-value">0</span>
+                                    </div>
+                                </div>
+                                <div class="common-main entertainment ticket-boss" data-category="entertainment">
+                                    <h1>Lifestyle and Leisure 🎬</h1>
+                                    <div class="movies ticket common">Movies/ OTT 🎬
+                                        <input type="number" data-name="Movie" name="amount" placeholder="Enter amount">
+
+                                    </div>
+                                    <div class="games ticket common">games 🎮
+                                        <input type="number" data-name="Game" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="shopping ticket common">shopping 🛍️
+                                        <input type="number" data-name="Shopping" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="gifts ticket common">gifts 🎁
+                                        <input type="number" data-name="Gifts" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="category-total ticket">
+                                        Total: $<span class="total-value">0</span>
+                                    </div>
+                                </div>
+                                <div class="common-main health ticket-boss" data-category="health">
+                                    <h1>Wellness & Care 🏥</h1>
+                                    <div class="medicines ticket common">Medicines 💊
+                                        <input type="number" data-name="Medicines" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="doctor-visit ticket common">doctor visit 👨‍⚕️
+                                        <input type="number" data-name="Doctor Checkup" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class=" ticket common">Regular checkups ❤️
+                                        <input type="number" data-name="Regular Checkup" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="category-total ticket">
+                                        Total: $<span class="total-value">0</span>
+                                    </div>
+                                </div>
+                                <div class="common-main investment ticket-boss" data-category="investment">
+                                    <h1>Investment📈</h1>
+                                    <div class="stocks ticket common">Stocks <span
+                                            class="material-icons">show_chart</span>
+                                        <input type="number" data-name="Stocks" id="inv-stocks" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="mutual-funds ticket common">Mutual-funds<span
+                                            class="material-icons">pie_chart</span>
+                                        <input type="number" data-name="Mutual-funds" id="inv-mutual-funds" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="efts ticket common">ETFs<span class="material-icons">bar_chart</span>
+                                        <input type="number" data-name="ETFs" id="inv-etfs" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="fixed-deposit ticket common">Fixed-Deposit <span
+                                            class="material-icons">account_balance</span>
+                                        <input type="number" data-name="Fixed-Deposit" id="inv-fixed-deposit" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="gold ticket common">Gold<span class="material-icons">savings</span>
+                                        <input type="number" data-name="Gold" id="inv-gold" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="crypto ticket common">Crypto<span
+                                            class="material-icons">currency_bitcoin</span>
+                                        <input type="number" data-name="Crypto" id="inv-crypto" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="real-estate ticket common">Real Estate <span
+                                            class="material-icons">home_work</span>
+                                        <input type="number" data-name="Real Estate" id="inv-real-estate" name="amount" placeholder="Enter amount">
+                                    </div>
+                                    <div class="category-total ticket">
+                                        <div class="random">Total:  </div>
+                                        <div class="random-2">$<span class="total-value">0</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="right-side ticket">
+                    <div class="top-3">
+                        <div class="graph">
+                            <div class="donut">
+                                <div class="donut-center">
+                                    <p class="label">Spent</p>
+                                    <h2 id="totalSpent">$0</h2>
+                                </div>
+                            </div>
+                            <!-- 🔥 TOP 3 -->
+                            <div class="top3-donut">
+                                <h4>Top 3 Expenses</h4>
+                                <div id="top3List"></div>
+                            </div>
+                            <div class="top3-graph">
+                                <h4>Top 3 Spending Breakdown</h4>
+                                <canvas id="top3Bar"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="expense.js"></script>
+</body>
+
+</html>

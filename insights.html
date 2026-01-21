@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insights Dashboard</title>
+    <link rel="stylesheet" href="insights.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard">
+        <div class="upper">
+            <div class="personal-finance">
+                <div class="logo"></div>
+                <div class="heading">
+                    <span class="material-icons logo-height">track_changes</span>
+                    <p class="border-add">PERSONAL<br> INSIGHTS</p>
+                </div>
+            </div>
+            <div class="months">
+                <span class="month-container">JANUARY</span>
+                <span class="month-container">FEBRUARY</span>
+                <span class="month-container">MARCH</span>
+                <span class="month-container">APRIL</span>
+                <span class="month-container">MAY</span>
+                <span class="month-container">JUNE</span>
+                <span class="month-container">JULY</span>
+                <span class="month-container">AUGUST</span>
+                <span class="month-container">SEPTEMBER</span>
+                <span class="month-container">OCTOBER</span>
+                <span class="month-container">NOVEMBER</span>
+                <span class="month-container december">DECEMBER</span>
+            </div>
+        </div>
+        <div class="lower">
+            <div class="panel">
+                <div class="dash-btn">
+                    <button class="dashboard-btn common-panel" data-link="overview.html">
+                        <span class="material-icons">home</span>
+                        <p>Overview</p>
+                    </button>
+
+                    <button class="budgeting common-panel" data-link="income.html">
+                        <span class="material-icons">trending_up</span>
+                        <p>Income</p>
+                    </button>
+
+                    <button class="high-spending common-panel" data-link="expense.html">
+                        <span class="material-icons">trending_down</span>
+                        <p>Expenses</p>
+                    </button>
+
+                    <button class="renewal-alert common-panel" data-link="balance.html">
+                        <span class="material-icons">account_balance</span>
+                        <p>Balance</p>
+                    </button>
+
+                    <button class="investment-track common-panel" data-link="budget.html">
+                        <span class="material-icons">account_balance_wallet</span>
+                        <p>Budget</p>
+                    </button>
+
+                    <button class="account-balance common-panel" data-link="investment.html">
+                        <span class="material-icons">show_chart</span>
+                        <p>Investment</p>
+                    </button>
+
+                    <button class="advice common-panel" data-link="insights.html">
+                        <span class="material-icons">lightbulb</span>
+                        <p>Insights</p>
+                    </button>
+                </div>
+            </div>
+            <div class="dashboard-grid">
+
+                <!-- LEFT : HORIZONTAL SCROLL (LIKE EXPENSE TEMPLATE) -->
+                <div class="left-column-wrapper">
+                    <div class="left-column">
+
+                        <div class="ticket insights-snapshot">
+                            <h2>Financial Snapshot</h2>
+                            <div class="snapshot-grid">
+                                <div class="snapshot-card">Income <span id="iIncome">₹0</span></div>
+                                <div class="snapshot-card">Expenses <span id="iExpense">₹0</span></div>
+                                <div class="snapshot-card">Savings <span id="iSavings">₹0</span></div>
+                                <div class="snapshot-card">Savings Rate <span id="iRate">0%</span></div>
+                            </div>
+                        </div>
+
+                        <div class="ticket insights-box">
+                            <h3>Spending Insights</h3>
+                            <ul id="spendingInsights"></ul>
+                        </div>
+
+                        <div class="ticket insights-box">
+                            <h3>Budget Health</h3>
+                            <ul id="budgetInsights"></ul>
+                        </div>
+
+                        <div class="ticket insights-box">
+                            <h3>Balance & Cash Flow</h3>
+                            <ul id="balanceInsights"></ul>
+                        </div>
+
+                        <div class="ticket insights-box">
+                            <h3>Investment Overview</h3>
+                            <ul id="investmentInsights"></ul>
+                        </div>
+
+                        <div class="ticket insights-box glow">
+                            <h3>Smart Suggestions</h3>
+                            <ul id="smartTips"></ul>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- RIGHT : FIXED ANALYTICS -->
+                <div class="right-column">
+                    <div class="ticket">
+                        <h3>Income vs Expense</h3>
+                        <div class="bar-chart">
+                            <div class="bar income" id="incomeBar"></div>
+                            <div class="bar expense" id="expenseBar"></div>
+                        </div>
+                        <div class="legend">
+                            <span class="span1">Income</span>
+                            <span class="span2">Expense</span>
+                        </div>
+                    </div>
+
+                    <div class="ticket">
+                        <h3>Savings Health</h3>
+                        <div class="ring" id="savingsRing">
+                            <span id="ringValue">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="ticket">
+                        <h3>Financial Health Score</h3>
+                        <div class="score" id="healthScore">0</div>
+                        <p class="score-text" id="scoreText"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="insights.js"></script>
+</body>
+
+</html>

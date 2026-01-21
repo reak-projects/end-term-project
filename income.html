@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Income Dashboard</title>
+    <link rel="stylesheet" href="income.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+    <div class="dashboard">
+        <div class="upper">
+            <div class="personal-finance">
+                <div class="logo"></div>
+                <div class="heading">
+                    <span class="material-icons logo-height">track_changes</span>
+                    <p class="border-add">PERSONAL<br> INCOME</p>
+                </div>
+            </div>
+
+            <div class="months">
+                <span class="month-container">JANUARY</span>
+                <span class="month-container">FEBRUARY</span>
+                <span class="month-container">MARCH</span>
+                <span class="month-container">APRIL</span>
+                <span class="month-container">MAY</span>
+                <span class="month-container">JUNE</span>
+                <span class="month-container">JULY</span>
+                <span class="month-container">AUGUST</span>
+                <span class="month-container">SEPTEMBER</span>
+                <span class="month-container">OCTOBER</span>
+                <span class="month-container">NOVEMBER</span>
+                <span class="month-container december">DECEMBER</span>
+            </div>
+        </div>
+
+        <div class="lower">
+            <!-- SIDE PANEL -->
+            <div class="panel">
+                <div class="dash-btn">
+                    <button class="dashboard-btn common-panel" data-link="overview.html">
+                        <span class="material-icons">home</span>
+                        <p>Overview</p>
+                    </button>
+
+                    <button class="budgeting common-panel" data-link="income.html">
+                        <span class="material-icons">trending_up</span>
+                        <p>Income</p>
+                    </button>
+
+                    <button class="high-spending common-panel" data-link="expense.html">
+                        <span class="material-icons">trending_down</span>
+                        <p>Expenses</p>
+                    </button>
+
+                    <button class="renewal-alert common-panel" data-link="balance.html">
+                        <span class="material-icons">account_balance</span>
+                        <p>Balance</p>
+                    </button>
+
+                    <button class="investment-track common-panel" data-link="budget.html">
+                        <span class="material-icons">account_balance_wallet</span>
+                        <p>Budget</p>
+                    </button>
+
+                    <button class="account-balance common-panel" data-link="investment.html">
+                        <span class="material-icons">show_chart</span>
+                        <p>Investment</p>
+                    </button>
+
+                    <button class="advice common-panel" data-link="insights.html">
+                        <span class="material-icons">lightbulb</span>
+                        <p>Insights</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MAIN SIDE -->
+            <div class="main-side">
+                <div class="main-content">
+                    <!-- SUMMARY -->
+                    <div class="ticket income-summary">
+                        <h3>This Month</h3>
+
+                        <div class="summary-grid">
+                            <div class="first">
+                                <div class="summary-item">
+                                    <p class="label">Earnings</p>
+                                    <p class="value">$3,283.00</p>
+                                </div>
+
+                                <div class="summary-item">
+                                    <p class="label">Hours Committed</p>
+                                    <p class="value">112</p>
+                                </div>
+
+                                <button class="add-income-btn">
+                                    <span class="material-icons">add</span>
+                                    Add Income
+                                </button>
+                            </div>
+
+                            <div class="summary-item">
+                                <p class="label">Goal Achieved</p>
+                                <p class="value highlight">108%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CHART -->
+                    <div class="ticket income-chart">
+                        <div class="chart-header">
+                            <h3>Income vs Hours</h3>
+                            <span class="range">Sequence Graph</span>
+                        </div>
+
+                        <div class="bar-chart"></div>
+                    </div>
+                </div>
+
+                <!-- HISTORY -->
+                <div class="ticket income-history">
+                    <h3>Income History</h3>
+
+                    <div class="history-labels">
+                        <span>Month</span>
+                        <span>Amount</span>
+                        <span>Hours</span>
+                        <span>Source</span>
+                        <span></span>
+                    </div>
+
+                    <div class="history-list"></div>
+                </div>
+            </div>
+
+            <!-- MODAL -->
+            <div class="income-modal hidden">
+                <div class="modal-box">
+                    <h3>Add Income</h3>
+
+                    <input type="number" id="incomeAmount" placeholder="Amount ($)">
+                    <input type="number" id="incomeHours" placeholder="Hours">
+
+                    <!-- SOURCE OF INCOME -->
+                    <select id="incomeSource">
+                        <option value="">Select Source</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Freelance">Freelance</option>
+                        <option value="Business">Business</option>
+                        <option value="Investment">Investment</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <div class="modal-actions">
+                        <button class="save-income">Save</button>
+                        <button class="close-modal">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="income.js"></script>
+</body>
+
+</html>
