@@ -15,9 +15,6 @@ body {
     min-height: 100vh;
     height: auto;
 }
-body {
-  background: url("/assets/bg.png");
-}
 /* Full area outsie */
 .dashboard {
     background: linear-gradient(290deg, #080a32, #0b0c35, #0e103c);
