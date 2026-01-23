@@ -159,15 +159,6 @@ const STORAGE_KEY = "income_dashboard_data";
 function saveToStorage() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(incomeData));
 }
-/* ======================
-   MONTH IN-PROGRESS ALERT
-====================== */
-document.querySelectorAll(".month-container, .months").forEach(el => {
-  el.addEventListener("click", (e) => {
-    e.stopPropagation(); // prevent double firing
-    alert("🚧 The Month panel is in progress. Please check back soon!");
-  });
-});
 
 /* LOAD FROM STORAGE */
 function loadFromStorage() {
