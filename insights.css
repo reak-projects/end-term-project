@@ -10,15 +10,16 @@
     --card-bg: linear-gradient(145deg, #0b143a, #050b2b);
     --glass: rgba(255, 255, 255, 0.06);
 }
+html,
+body {
+  height: 100%;
+  overflow: hidden; /* ⛔ stop page scroll */
+}
 
 * {
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-    font-family: 'Segoe UI', Tahoma, sans-serif;
     margin: 0;
     padding: 0;
 }
-
 body {
     background: linear-gradient(290deg, #080a32, #0b0c35, #0e103c);
     box-shadow:
@@ -31,10 +32,7 @@ body {
     min-height: 100vh;
     height: auto;
 }
-
-/* =========================================
-   2. CORE LAYOUT (DASHBOARD STRUCTURE)
-   ========================================= */
+/* Full area outsie */
 .dashboard {
     background: linear-gradient(290deg, #080a32, #0b0c35, #0e103c);
     min-height: unset;
@@ -46,6 +44,29 @@ body {
         inset 0px 1px 16px rgba(239, 234, 234, 0.471),
         0 -20px 16px 3px rgba(0, 0, 0, 0.527);
     width: auto;
+  height: calc(100vh - 40px); /* adjust for body margin */
+  overflow-y: auto;          /* ✅ internal scroll */
+  overflow-x: hidden;
+
+  scrollbar-width: thin;     /* Firefox */
+  scrollbar-color: #3ffcff transparent;
+
+}
+.dashboard::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dashboard::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dashboard::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    #3ffcff,
+    rgba(63, 252, 255, 0.4)
+  );
+  border-radius: 10px;
 }
 
 .upper {
