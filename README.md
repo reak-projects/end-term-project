@@ -110,6 +110,7 @@ end-term-project/
 ## 🔗 Links
 [![portfolio](https://img.shields.io/badge/my_portfolio-000?style=for-the-badge&logo=ko-fi&logoColor=white)](https://reak139.github.io/portfolio1/aboutme.html)
 [![linkedin](https://img.shields.io/badge/linkedin-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/regency-patel-b0831536b?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BdEUqHZm6T1K7XwgLe7PimQ%3D%3D)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Preview-black?style=for-the-badge&logo=github)](https://reak-projects.github.io/end-term-project/overview.html)
 
 
 
