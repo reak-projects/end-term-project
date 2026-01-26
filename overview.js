@@ -266,6 +266,52 @@ new Chart(gctx, {
     }
   }
 });
+const EXPENSE_NAME_TO_CATEGORY = {
+    // Housing & Utilities
+    "Rent": "basic-living",
+    "Electricity Bill": "basic-living",
+    "Water Bill": "basic-living",
+    "Internet": "basic-living",
+
+    // Food
+    "Groceries": "food",
+    "Snacks": "food",
+    "Dine Out": "food",
+
+    // Investment
+    "Stocks": "investment",
+    "Mutual-funds": "investment",
+    "ETFs": "investment",
+    "Fixed-Deposit": "investment",
+    "Gold": "investment",
+    "Crypto": "investment",
+    "Real Estate": "investment",
+
+    // Health
+    "Regular Checkup": "health",
+    "Medicines": "health",
+    "Doctor Checkup": "health",
+
+    // Lifestyle
+    "Movie": "entertainment",
+    "Gifts": "entertainment",
+    "Shopping": "entertainment",
+    "Game": "entertainment",
+
+    // Education
+    "Books": "education",
+    "Tuition": "education",
+    "Stationery": "education",
+
+    // Transport
+    "Bus": "transport",
+    "Metro Pass": "transport",
+    "Fuel": "transport",
+    "Vehicle Maintenance": "transport"
+};
+
+const STORAGE_KEY = "expense-tracker-data-v1";
+
 /* ==========================
    LOAD TOTAL BALANCE (FROM BALANCE DASHBOARD)
 ========================== */
@@ -282,14 +328,21 @@ function loadOverviewBalance() {
     }
 }
 function loadExpenseSummary() {
-    const data = JSON.parse(localStorage.getItem("expense-summary-v1")) || {};
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    const inputs = stored.inputs || {};
 
     document.querySelectorAll(".summary li").forEach(li => {
-        const name = li.childNodes[0].textContent.trim();
-        const value = data[name] || 0;
-        li.querySelector("span").textContent = `$${value.toLocaleString("en-IN")}`;
+        const label = li.childNodes[0].textContent.trim();
+
+        // Get exact item value
+        const value = Number(inputs[label]) || 0;
+
+        li.querySelector("span").textContent =
+            `$${value.toLocaleString("en-IN")}`;
     });
 }
+
+
 /* ==========================
    LOAD FINANCIAL GOAL TOTAL (FROM INCOME)
 ========================== */
@@ -328,6 +381,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+window.addEventListener("storage", (e) => {
+    if (e.key === STORAGE_KEY) {
+        loadExpenseSummary();
+    }
+});
+
 
 window.addEventListener("DOMContentLoaded", () => {
     loadOverviewBalance();

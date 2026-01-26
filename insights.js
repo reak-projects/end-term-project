@@ -81,10 +81,13 @@ function renderInsights() {
     /* SPENDING INSIGHTS */
     addInsight(
         "spendingInsights",
-        expense > income
-            ? "⚠️ Your expenses are higher than your income this period."
-            : "✅ Your expenses are within your income limit."
+        income === 0
+            ? "❌ No income found for this period."
+            : expense > income
+                ? "⚠️ Your expenses are higher than your income this period."
+                : "✅ Your expenses are within your income limit."
     );
+
 
     /* BUDGET INSIGHTS */
     if (budget === 0) {
@@ -106,25 +109,47 @@ function renderInsights() {
     const categories = Object.keys(investmentData);
 
     if (categories.length) {
-        const maxCategory = categories.reduce((a, b) =>
-            investmentData[a] > investmentData[b] ? a : b
+        const hasAnyInvestment = categories.some(
+            category => investmentData[category] > 0
         );
-        addInsight("investmentInsights", `📊 Highest investment is in ${maxCategory}.`);
-        addInsight("investmentInsights", `💼 Total investment value is ₹${investment}.`);
+
+        if (!hasAnyInvestment) {
+            addInsight(
+                "investmentInsights",
+                "📉 No investments have been made yet."
+            );
+        } else {
+            const maxCategory = categories.reduce((a, b) =>
+                investmentData[a] > investmentData[b] ? a : b
+            );
+
+            addInsight(
+                "investmentInsights",
+                `📊 Highest investment is in ${maxCategory}.`
+            );
+            addInsight(
+                "investmentInsights",
+                `💼 Total investment value is ₹${investment}.`
+            );
+        }
     } else {
-        addInsight("investmentInsights", "📉 No investments recorded yet.");
+        addInsight(
+            "investmentInsights",
+            "📉 No investment categories available."
+        );
     }
+
 
     /* SMART TIPS */
     if (savingsRate < 20) addTip("💡 Try to save at least 20% of your income.");
     if (investment === 0 && savings > 0) addTip("📈 Consider investing part of your savings.");
     if (expense > income) addTip("✂️ Reduce discretionary spending.");
     /* FALLBACK SMART TIP */
-const smartTipsList = document.getElementById("smartTips");
+    const smartTipsList = document.getElementById("smartTips");
 
-if (smartTipsList.children.length === 0) {
-    addTip("🎯 Great job! Your finances are well balanced this month.");
-}
+    if (smartTipsList.children.length === 0) {
+        addTip("🎯 Great job! Your finances are well balanced this month.");
+    }
 
 
     /* ================= VISUALS ================= */
@@ -152,39 +177,39 @@ if (smartTipsList.children.length === 0) {
     document.getElementById("healthScore").innerText = score;
     document.getElementById("scoreText").innerText =
         score >= 80 ? "Excellent financial health 🚀" :
-        score >= 50 ? "Good, but can improve 👍" :
-        "Needs attention ⚠️";
+            score >= 50 ? "Good, but can improve 👍" :
+                "Needs attention ⚠️";
     /* BALANCE & CASH FLOW INSIGHTS */
-if (income === 0 && expense === 0) {
-    addInsight("balanceInsights", "ℹ️ No transactions recorded yet.");
-} else {
-    addInsight(
-        "balanceInsights",
-        `💰 Net balance for this period is ₹${income - expense}.`
-    );
-
-    if (expense > income * 0.8) {
-        addInsight(
-            "balanceInsights",
-            "⚠️ High cash outflow detected. Monitor spending closely."
-        );
+    if (income === 0 && expense === 0) {
+        addInsight("balanceInsights", "ℹ️ No transactions recorded yet.");
     } else {
         addInsight(
             "balanceInsights",
-            "🟢 Cash flow is stable and under control."
+            `💰 Net balance for this period is ₹${income - expense}.`
         );
+
+        if (expense > income * 0.8) {
+            addInsight(
+                "balanceInsights",
+                "⚠️ High cash outflow detected. Monitor spending closely."
+            );
+        } else {
+            addInsight(
+                "balanceInsights",
+                "🟢 Cash flow is stable and under control."
+            );
+        }
     }
-}
 
 }
 /* ======================
    MONTH IN-PROGRESS ALERT
 ====================== */
 document.querySelectorAll(".month-container, .months").forEach(el => {
-  el.addEventListener("click", (e) => {
-    e.stopPropagation(); // prevent double firing
-    alert("🚧 The Month panel is in progress. Please check back soon!");
-  });
+    el.addEventListener("click", (e) => {
+        e.stopPropagation(); // prevent double firing
+        alert("🚧 The Month panel is in progress. Please check back soon!");
+    });
 });
 
 
